@@ -1,0 +1,172 @@
+{
+  "name": "md-to-pdf",
+  "displayName": "MD to PDF",
+  "description": "Convert Markdown files to beautifully styled PDFs with live preview",
+  "version": "1.0.0",
+  "publisher": "yonathan-bibas",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mdPdf.exportPdf",
+        "title": "Export to PDF",
+        "category": "Markdown PDF",
+        "icon": "$(file-pdf)"
+      },
+      {
+        "command": "mdPdf.showPreview",
+        "title": "Show Preview",
+        "category": "Markdown PDF",
+        "icon": "$(open-preview)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mdPdf.showPreview",
+          "when": "resourceLangId == markdown",
+          "group": "navigation"
+        },
+        {
+          "command": "mdPdf.exportPdf",
+          "when": "resourceLangId == markdown",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "mdPdf.exportPdf",
+          "when": "resourceLangId == markdown",
+          "group": "export"
+        },
+        {
+          "command": "mdPdf.showPreview",
+          "when": "resourceLangId == markdown",
+          "group": "export"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "mdPdf.exportPdf",
+          "when": "resourceExtname == .md",
+          "group": "export"
+        },
+        {
+          "command": "mdPdf.showPreview",
+          "when": "resourceExtname == .md",
+          "group": "export"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Markdown PDF",
+      "properties": {
+        "mdPdf.theme": {
+          "type": "string",
+          "default": "light",
+          "enum": [
+            "light",
+            "dark",
+            "custom"
+          ],
+          "description": "Theme for PDF output"
+        },
+        "mdPdf.customCss": {
+          "type": "string",
+          "default": "",
+          "description": "Path to custom CSS file"
+        },
+        "mdPdf.fontSize": {
+          "type": "number",
+          "default": 14,
+          "description": "Base font size in pixels"
+        },
+        "mdPdf.fontFamily": {
+          "type": "string",
+          "default": "Georgia, 'Times New Roman', serif",
+          "description": "Font family for body text"
+        },
+        "mdPdf.pageSize": {
+          "type": "string",
+          "default": "A4",
+          "enum": [
+            "A4",
+            "Letter",
+            "Legal",
+            "A3",
+            "A5"
+          ],
+          "description": "Page size for PDF output"
+        },
+        "mdPdf.marginTop": {
+          "type": "string",
+          "default": "20mm",
+          "description": "Top margin"
+        },
+        "mdPdf.marginBottom": {
+          "type": "string",
+          "default": "20mm",
+          "description": "Bottom margin"
+        },
+        "mdPdf.marginLeft": {
+          "type": "string",
+          "default": "15mm",
+          "description": "Left margin"
+        },
+        "mdPdf.marginRight": {
+          "type": "string",
+          "default": "15mm",
+          "description": "Right margin"
+        },
+        "mdPdf.headerTemplate": {
+          "type": "string",
+          "default": "",
+          "description": "HTML template for page header"
+        },
+        "mdPdf.footerTemplate": {
+          "type": "string",
+          "default": "<div style=\"font-size: 10px; width: 100%; text-align: center;\"><span class=\"pageNumber\"></span> / <span class=\"totalPages\"></span></div>",
+          "description": "HTML template for page footer"
+        },
+        "mdPdf.displayHeaderFooter": {
+          "type": "boolean",
+          "default": true,
+          "description": "Display header and footer"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./ && cp src/themes/*.css dist/themes/",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vscode/vsce": "^2.22.0",
+    "eslint": "^8.55.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "highlight.js": "^11.9.0",
+    "katex": "^0.16.9",
+    "markdown-it": "^14.0.0",
+    "markdown-it-footnote": "^4.0.0",
+    "mermaid": "^10.6.0",
+    "puppeteer": "^21.6.0"
+  }
+}
