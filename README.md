@@ -1,53 +1,51 @@
 # MD to PDF
 
-Convert Markdown files to beautifully styled PDFs with live preview.
+[![VS Code](https://img.shields.io/badge/VS%20Code-Extension-007ACC?logo=visual-studio-code)](https://code.visualstudio.com/)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/jonathan-bibas/md-to-pdf)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+A VS Code extension that converts Markdown files to beautifully styled PDFs with live preview.
 
 ## Features
 
-- **Live Preview** - See your PDF before exporting
-- **Beautiful Themes** - Light and dark themes included
-- **Syntax Highlighting** - Code blocks with color highlighting
-- **Extended Markdown** - Tables, task lists, footnotes, Mermaid diagrams, KaTeX math
-- **Customizable** - Fonts, margins, page size, headers/footers
+- **Live Preview** - Real-time PDF preview panel inside VS Code
+- **Themes** - Built-in light and dark themes, plus custom CSS support
+- **Syntax Highlighting** - Code blocks rendered with highlight.js
+- **Mermaid Diagrams** - Flowcharts, sequence diagrams, quadrant charts, and 20+ diagram types
+- **KaTeX Math** - Inline and block mathematical equations
+- **Extended Markdown** - Tables, task lists, footnotes
+- **Customizable** - Fonts, margins, page size, headers, footers
 
----
-
-## Simple Guide
+## Quick Start
 
 ### Export to PDF
 
 1. Open a `.md` file
-2. Press `Cmd+Shift+P` (Mac) or `Ctrl+Shift+P` (Windows/Linux)
-3. Type **"Markdown PDF: Export to PDF"**
-4. Choose where to save your PDF
-5. Done!
+2. `Cmd+Shift+P` (Mac) / `Ctrl+Shift+P` (Windows/Linux)
+3. Run **"Markdown PDF: Export to PDF"**
+4. Choose where to save
 
-### Preview Before Export
+### Preview
 
 1. Open a `.md` file
-2. Press `Cmd+Shift+P` / `Ctrl+Shift+P`
-3. Type **"Markdown PDF: Show Preview"**
-4. A preview panel opens on the right
-5. Click **"Export PDF"** button in the preview when ready
+2. `Cmd+Shift+P` / `Ctrl+Shift+P`
+3. Run **"Markdown PDF: Show Preview"**
+4. Click **Export PDF** in the preview when ready
 
-### Quick Access
+You can also **right-click** in the editor or use the **icons in the editor title bar**.
 
-You can also:
-- **Right-click** in the editor → "Export to PDF" or "Show Preview"
-- Click the **icons** in the editor title bar (top right)
+## Supported Markdown
 
----
+### Basic Formatting
 
-## Advanced Guide
-
-### Supported Markdown Features
-
-#### Basic Formatting
 ```markdown
 **bold** *italic* `code` ~~strikethrough~~
 ```
 
-#### Code Blocks with Syntax Highlighting
+### Code Blocks
+
+Syntax highlighting for JavaScript, Python, TypeScript, Java, C++, Go, Rust, and many more.
+
 ~~~markdown
 ```javascript
 function hello() {
@@ -56,65 +54,83 @@ function hello() {
 ```
 ~~~
 
-Supports: JavaScript, Python, TypeScript, Java, C++, Go, Rust, and many more.
+### Tables
 
-#### Tables
 ```markdown
 | Column 1 | Column 2 | Column 3 |
 |----------|----------|----------|
 | Data 1   | Data 2   | Data 3   |
 ```
 
-#### Task Lists
+### Task Lists
+
 ```markdown
 - [x] Completed task
 - [ ] Pending task
 ```
 
-#### Footnotes
+### Footnotes
+
 ```markdown
 Here is a statement[^1].
 
 [^1]: This is the footnote text.
 ```
 
-#### Mermaid Diagrams
-~~~markdown
-```mermaid
-graph TD
-    A[Start] --> B{Decision}
-    B -->|Yes| C[OK]
-    B -->|No| D[Cancel]
-```
-~~~
+### KaTeX Math
 
-#### KaTeX Math Equations
+Inline: `$E = mc^2$`
 
-Inline math:
-```markdown
-The formula $E = mc^2$ is famous.
-```
-
-Block math:
+Block:
 ```markdown
 $$
 \int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
 $$
 ```
 
----
+### Mermaid Diagrams
 
-### Configuration Options
+All Mermaid v10 diagram types are supported:
 
-Open Settings (`Cmd+,` / `Ctrl+,`) and search for "Markdown PDF".
+| Category | Types |
+|----------|-------|
+| **Flow** | `flowchart`, `graph` |
+| **Sequence** | `sequenceDiagram`, `zenuml` |
+| **Class & State** | `classDiagram`, `stateDiagram` |
+| **Data** | `erDiagram`, `requirementDiagram` |
+| **Charts** | `pie`, `quadrantChart`, `xychart-beta`, `sankey-beta` |
+| **Project** | `gantt`, `timeline`, `journey` |
+| **Architecture** | `C4Context`, `C4Container`, `C4Component`, `C4Deployment` |
+| **Other** | `gitGraph`, `mindmap`, `block-beta`, `packet-beta` |
+
+Example:
+
+~~~markdown
+```mermaid
+quadrantChart
+    title Risk Matrix
+    x-axis Low probability --> High probability
+    y-axis Low impact --> High impact
+    quadrant-1 Monitor closely
+    quadrant-2 Mitigate as priority
+    quadrant-3 Accept
+    quadrant-4 Plan mitigation
+    Risk A: [0.25, 0.85]
+    Risk B: [0.70, 0.50]
+```
+~~~
+
+## Configuration
+
+Open Settings (`Cmd+,` / `Ctrl+,`) and search for **"Markdown PDF"**.
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `mdPdf.theme` | `light` | Theme: `light`, `dark`, or `custom` |
-| `mdPdf.customCss` | - | Path to custom CSS file |
-| `mdPdf.fontSize` | `14` | Base font size in pixels |
-| `mdPdf.fontFamily` | `Georgia, serif` | Font family for body text |
-| `mdPdf.pageSize` | `A4` | Page size: `A4`, `Letter`, `Legal`, `A3`, `A5` |
+| `mdPdf.theme` | `light` | `light`, `dark`, or `custom` |
+| `mdPdf.customCss` | - | Path to a custom CSS file |
+| `mdPdf.fontSize` | `14` | Base font size (px) |
+| `mdPdf.fontFamily` | `Georgia, serif` | Body font family |
+| `mdPdf.pageSize` | `A4` | `A4`, `Letter`, `Legal`, `A3`, `A5` |
 | `mdPdf.marginTop` | `20mm` | Top margin |
 | `mdPdf.marginBottom` | `20mm` | Bottom margin |
 | `mdPdf.marginLeft` | `15mm` | Left margin |
@@ -127,13 +143,11 @@ Open Settings (`Cmd+,` / `Ctrl+,`) and search for "Markdown PDF".
 
 1. Create a CSS file (e.g., `my-theme.css`)
 2. Set `mdPdf.theme` to `custom`
-3. Set `mdPdf.customCss` to the path of your CSS file
+3. Set `mdPdf.customCss` to the file path
 
-Example custom CSS:
 ```css
 body {
     font-family: 'Helvetica Neue', sans-serif;
-    font-size: 16px;
     color: #333;
 }
 
@@ -141,17 +155,18 @@ h1 {
     color: #0066cc;
     border-bottom: 2px solid #0066cc;
 }
-
-code {
-    background-color: #f5f5f5;
-    padding: 2px 6px;
-    border-radius: 4px;
-}
 ```
 
 ### Header/Footer Templates
 
-Use HTML with special CSS classes:
+Use HTML with these special CSS classes:
+
+| Class | Value |
+|-------|-------|
+| `pageNumber` | Current page number |
+| `totalPages` | Total page count |
+| `title` | Document title |
+| `date` | Current date |
 
 ```html
 <div style="font-size: 10px; width: 100%; text-align: center;">
@@ -159,54 +174,30 @@ Use HTML with special CSS classes:
 </div>
 ```
 
-Available classes:
-- `pageNumber` - Current page number
-- `totalPages` - Total page count
-- `title` - Document title
-- `url` - Document URL
-- `date` - Current date
+## Requirements
 
----
+- **VS Code** 1.85.0+
+- **Google Chrome** or **Microsoft Edge** (used by Puppeteer for PDF rendering)
 
-### Keyboard Shortcuts
+## Development
 
-You can add custom keyboard shortcuts in VS Code:
+```bash
+git clone https://github.com/jonathan-bibas/md-to-pdf.git
+cd md-to-pdf
+npm install
+npm run compile
+```
 
-1. Open Keyboard Shortcuts (`Cmd+K Cmd+S` / `Ctrl+K Ctrl+S`)
-2. Search for "Markdown PDF"
-3. Click the + icon to add a shortcut
-
-Suggested shortcuts:
-- `Cmd+Shift+E` / `Ctrl+Shift+E` → Export to PDF
-- `Cmd+Shift+V` / `Ctrl+Shift+V` → Show Preview
-
----
-
-### Requirements
-
-- **Google Chrome** or **Microsoft Edge** must be installed (used for PDF generation)
-
----
+Press `F5` in VS Code to launch the extension in debug mode.
 
 ## Troubleshooting
 
-### "Failed to export PDF"
-- Make sure Google Chrome or Microsoft Edge is installed
-- Try closing other Chrome instances
-
-### Preview not updating
-- Save the file (`Cmd+S` / `Ctrl+S`) to refresh the preview
-
-### Mermaid diagrams not rendering
-- Wait a few seconds for the diagram to load
-- Check your Mermaid syntax at [mermaid.live](https://mermaid.live)
-
----
+| Problem | Solution |
+|---------|----------|
+| "Failed to export PDF" | Make sure Chrome or Edge is installed. Try closing other Chrome instances. |
+| Preview not updating | Save the file (`Cmd+S` / `Ctrl+S`) to refresh. |
+| Mermaid not rendering | Check your syntax at [mermaid.live](https://mermaid.live). |
 
 ## License
 
 MIT
-
----
-
-**Enjoy converting your Markdown to beautiful PDFs!**
