@@ -264,4 +264,8 @@ img {
     img {
         page-break-inside: avoid;
     }
+
+    .mermaid {
+        page-break-inside: avoid;
+    }
 }

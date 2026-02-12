@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import puppeteer, { Browser } from 'puppeteer';
 import { generatePdfHtml } from '../preview/previewHtml';
-import { getSettings } from '../config/settings';
+import { getSettings, getPageDimensions } from '../config/settings';
 import { getPdfOptions } from './options';
 
 export interface GeneratePdfResult {
@@ -51,6 +51,33 @@ async function createPdf(html: string, outputPath: string): Promise<void> {
                 setTimeout(resolve, 1000);
             });
         });
+
+        // Scale down oversized Mermaid diagrams to fit within a single page
+        const dimensions = getPageDimensions(settings.pageSize);
+        await page.evaluate((pageHeightStr: string, marginTopStr: string, marginBottomStr: string) => {
+            function parseToPixels(value: string): number {
+                const num = parseFloat(value);
+                if (value.includes('in')) { return num * 96; }
+                if (value.includes('cm')) { return num * 37.7953; }
+                return num * 3.7795; // mm
+            }
+
+            const availableHeight = parseToPixels(pageHeightStr) - parseToPixels(marginTopStr) - parseToPixels(marginBottomStr);
+
+            document.querySelectorAll('.mermaid').forEach(container => {
+                const svg = container.querySelector('svg');
+                if (!svg) { return; }
+
+                const svgHeight = svg.getBoundingClientRect().height;
+                if (svgHeight > availableHeight * 0.95) {
+                    const scale = (availableHeight * 0.9) / svgHeight;
+                    svg.style.transform = `scale(${scale})`;
+                    svg.style.transformOrigin = 'top center';
+                    (container as HTMLElement).style.height = `${svgHeight * scale + 20}px`;
+                    (container as HTMLElement).style.overflow = 'visible';
+                }
+            });
+        }, dimensions.height, settings.marginTop, settings.marginBottom);
 
         const pdfOptions = getPdfOptions(settings);
         await page.pdf({

@@ -2,8 +2,12 @@
   "name": "md-to-pdf",
   "displayName": "MD to PDF",
   "description": "Convert Markdown files to beautifully styled PDFs with live preview",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "publisher": "yonathan-bibas",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jonathan-bibas/md-to-pdf"
+  },
   "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.85.0"
@@ -11,7 +15,9 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
