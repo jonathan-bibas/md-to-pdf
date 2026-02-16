@@ -79,7 +79,7 @@ export class PreviewPanel {
     }
 
     public static createOrShow(extensionContext: vscode.ExtensionContext, document: vscode.TextDocument): void {
-        const column = vscode.ViewColumn.Beside;
+        const column = vscode.ViewColumn.Active;
 
         // If panel exists, show it
         if (PreviewPanel.currentPanel) {
